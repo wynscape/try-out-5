@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    < hydrophobic tails). You can see the "Fluid Mosaic" dynamics as they wobble, and they physically reorient their "tails" tometa charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial face inward as the membrane curves.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Fluid Mosaic Dynamics: Endocytosis vs Phagocytosis</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --ui-panel: rgba(30, 41, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>A-Level Bio: Phospholipid Dynamics</title>
+    <style>
+        :root, 59, 0.8);
+            --text: #f1f5f9;
+            --accent: {
+            --bg: #1a1a1a;
+            --fluid: #2c3e5 #38bdf8;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            --head: #00f2fe;
+            --tail: #a1ffce0; width: 100%; height: 100%;
+            background-color: var(--bg);;
+            --particle: #ff416c;
+        }
+
+        body, html {
+            margin: 
+            color: var(--text);
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            overflow: hidden;
+            touch-action: none;
+        }
+
+        #ui {
+            position:0; padding: 0; width: 100%; height: 100%;
+            overflow absolute; top: 20px; left: 0; width: 100%;
+            display: hidden; touch-action: none;
+            background-color: var(--bg);
+            font-family: flex; flex-direction: column; align-items: center;
+            z-index: 100; pointer-events: none;
+        }
+
+        .glass {
+            pointer-events: auto;
+            background: 'Segoe UI', system-ui, sans-serif;
+            color: white;
+        }
+
+        #: var(--ui-panel);
+            backdrop-filter: blur(10px);
+            padding: ui {
+            position: absolute; top: 20px; width: 100%;
+            15px 25px;
+            border-radius: 20px;
+            border: z-index: 10; pointer-events: none;
+            display: flex; flex-direction: column; align-items: center;
+        }
+
+        .controls {
+            pointer-events: auto;
+            background1px solid rgba(255,255,255,0.1);
+            text-align: rgba(0, 0, 0, 0.7);
+            padding: 15px; border: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.-radius: 15px;
+            backdrop-filter: blur(5px);
+            border: 13);
+            max-width: 85%;
+        }
+
+        .controls {
+            display: flex; gap:px solid rgba(255,255,255,0.1);
+            text- 10px; margin: 15px 0; justify-content: center;
+        }
+
+        button {align: center; width: 90%; max-width: 400px;
+        }
+
+        .btn
+            background: #334155; border: none; color: white;
+            padding: 1-group {
+            display: flex; gap: 10px; margin-top: 10px;
+        }
+
+        button {
+            flex: 1; padding: 10px; border: none; border-radius: 8px;
+            background: #444; color: white; font-weight: bold;
+            cursor: pointer; transition: 0.2s;
+        }
+
+        button0px 18px; border-radius: 10px; cursor: pointer;
+            font-weight: 600; transition: 0.2s; font-size: 14px;
+        }
+
+        button.active {
+            background: var(--accent); color: #0f172a;
+        }
+
+        #.active {
+            background: var(--head); color: #000;
+        }
+
+        canvas { displaycanvas-container {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+        }
+
+        #particle {
+            position: absolute;
+            width: 5: block; }
+
+        #particle {
+            position: absolute; width: 50px; height: 50px;
+            background: var(--particle); border-radius: 50%;
+            cursor: grab;0px; height: 50px;
+            background: radial-gradient(circle at 30% z-index: 5;
+            display: flex; align-items: center; justify-content: center;
+ 30%, #ff7e5f, #feb47b);
+            border-radius: 50%;            font-size: 10px; font-weight: bold; color: white;
+            box-shadow
+            z-index: 50; cursor: grab;
+            display: flex; align-items: center; justify-content: 0 0 20px var(--particle);
+            touch-action: none;
+        }
+
+        : center;
+            font-weight: bold; font-size: 10px; color: white;.labels {
+            position: absolute; width: 100%; height: 100%;
+            
+            box-shadow: 0 0 20px rgba(255, 126, 9pointer-events: none; opacity: 0.5;
+        }
+    </style>
+</head>
+<body>5, 0.5);
+            transform: translate(-50%, -50%);
+        }
+
+        .labels
+
+<div id="ui">
+    <div class="controls">
+        <h3 style="margin: {
+            position: absolute; font-size: 12px; opacity: 0.5;
+            text0 0 5px 0">Membrane Dynamics</h3>
+        <p style="font-size: 1-transform: uppercase; letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+<2px; margin: 0 0 10px 0">Observe individual phospholipid orientation</p>
+        <div class="btn-group">
+            <button id="btn-endo" class="active" onclick="div id="ui">
+    <div class="glass">
+        <h2 style="margin:0; font-size: 1.2rem;">Fluid Bilayer Dynamics</h2>
+        <div class="controls">
+setMode('endo')">Endocytosis</button>
+            <button id="btn-phago" onclick="            <button id="btn-endo" class="active" onclick="setMode('endo')">Endocytosis</setMode('phago')">Phagocytosis</button>
+        </div>
+    </div>
+</div>
+
+<divbutton>
+            <button id="btn-phago" onclick="setMode('phago')">Phag id="particle">DRAG ME</div>
+
+<canvas id="simCanvas"></canvas>
+
+<script>
+    const canvasocytosis</button>
+        </div>
+        <p id="desc" style="font-size: 0.8 = document.getElementById('simCanvas');
+    const ctx = canvas.getContext('2d');
+    const particle5rem; margin:0; line-height: 1.4;">
+            <b>Endocytosis:</b> Plasma = document.getElementById('particle');
+
+    let mode = 'endo';
+    let width, height, membraneY;
+    let phospholipids = [];
+    let isDragging = false;
+    let pPos = { x: 0, y membrane invaginates via cytoskeleton pulling.
+        </p>
+    </div>
+</div>
+
+<div class="labels" style="top: 150 };
+    let time = 0;
+
+    class Phospholipid {
+        constructor(x: 15%; left: 5%;">Extracellular Space</div>
+<div class="labels" style="bottom:, row) {
+            this.baseX = x;
+            this.row = row; // 0 15%; left: 5%;">Cytoplasm (Cytoskeleton Active)</div>
+
+<div id="particle">PATH for top layer, 1 for bottom layer
+            this.x = x;
+            this.y = 0;
+OGEN</div>
+
+<div id="canvas-container">
+    <canvas id="membraneCanvas"></canvas>
+</div>
+
+<script>
+    const canvas = document.getElementById('membraneCanvas');
+    const ctx = canvas.getContext            this.angle = 0;
+            this.wobbleOffset = Math.random() * Math.PI *('2d');
+    const particle = document.getElementById('particle');
+    const desc = document.getElementById(' 2;
+        }
+
+        update(targetX, targetY) {
+            // Fluid motion (Browndesc');
+
+    let width, height, memY;
+    let mode = 'endo';
+    let phospholipidsian-ish wobble)
+            const wobble = Math.sin(time * 2 + this.wobbleOffset) = [];
+    let isDragging = false;
+    let pPos = { x: 0, y: 0 }; * 2;
+            
+            // Membrane Deformation Logic
+            const distToParticle = Math.abs(this.baseX
+    let time = 0;
+
+    // A-Level logic: Endocytosis folds in, Phagocytosis reaches - targetX);
+            const influenceRange = 120;
+            let offset = 0;
+
+ out
+    function setMode(m) {
+        mode = m;
+        document.getElementById('btn-endo').classList.toggle('active', m === 'endo');
+        document.getElementById('btn-phago').classList.toggle('active', m === 'phago');
+        particle.innerText = m === 'endo' ? 'SOLUTE'            if (distToParticle < influenceRange) {
+                const strength = Math.pow(1 - distToParticle / influenceRange, 2);
+                const verticalDist = targetY - membraneY;
+
+                if (mode === ' : 'PATHOGEN';
+        desc.innerHTML = m === 'endo' 
+            ? "<b>Endocytosis:</b> The membrane folds inward (invagination) to form a vesicle."
+            : "<b>Phagocytosis:</b> Pseudendo') {
+                    // Invagination: Membrane pulls downward
+                    if (verticalDist > -50) {
+                        offset = Math.max(0, verticalDist + 50) * strength;
+                    }
+                } elseopodia (cytoplasmic extensions) wrap around the particle.";
+        resetParticle();
+    }
+
+    class Phospholipid {
+         {
+                    // Phagocytosis: Pseudopods reach upward around particle
+                    const reach = Math.min(100, Math.max(0, -(verticalDist - 50)));
+                    if (distToParticle > 3constructor(xOffset) {
+            this.xOffset = xOffset; // Position relative to screen width
+            this.j0) {
+                        offset = -reach * strength * 1.2;
+                    } else {
+                        offsetiggle = Math.random() * Math.PI * 2;
+        }
+
+        draw(centerX, centerY = reach * 0.2; // slight push down in center
+                    }
+                }
+            }
+
+            this.x = this.baseX + (Math.cos(time + this.wobbleOffset) *, angle) {
+            const jiggleX = Math.sin(time * 2 + this.jiggle) * 2;
+            const jiggleY = Math.cos(time * 2 + this.jiggle) * 2;
+
+            ctx.save();
+            ctx.translate(centerX + jiggleX, centerY + j 1);
+            const targetYPos = membraneY + offset + (this.row * 12) - 6;
+            this.y += (targetYPos - this.y) * 0.2; // SmoothiggleY);
+            ctx.rotate(angle);
+
+            // Draw Bilayer (Two opposing lipids)
+            // Top Layer (Extracellular facing)
+            this.drawLipid(0, -8, '#38bdf8');  transition
+
+            // Calculate angle (tails always point inward toward the other layer)
+            const dy = (this.row === 
+            // Bottom Layer (Cytoplasm facing)
+            this.drawLipid(0, 8, '#38bdf8', true);
+
+            ctx.restore();
+        }
+
+        drawLipid(x, y, color, flipped) {
+            const dir = flipped ? 1 : -1;
+            // Head
+            ctx.beginPath();
+            ctx.arc(x, y, 4, 0, Math.PI * 2);
+            ctx.fillStyle = color;
+            ctx.fill();
+            // Tails
+            ctx.beginPath();
+            ctx.moveTo(x - 2, y);
+            ctx.lineTo(x - 3, y + (10 * dir));0) ? 1 : -1;
+            // Additional rotation based on curve slope
+            const slopeX = 
+            ctx.moveTo(x + 2, y);
+            ctx.lineTo(x + 3, y + (1010;
+            const neighborDist = Math.abs((this.baseX + slopeX) - targetX);
+            const neighborStrength = Math.pow(1 - Math.min(influenceRange, neighborDist) / influenceRange, 2);
+            // Rough approximation of normal vector for rotation
+            this.angle = (offset * 0.01) * (this.baseX < targetX ? 1 : -1) * strength;
+        }
+
+        draw() {
+            ctx.save();
+            ctx.translate(this.x, this.y);
+ * dir));
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 1;            ctx.rotate(this.angle);
+
+            const isTop = this.row === 0;
+            
+            
+            ctx.stroke();
+        }
+    }
+
+    function init() {
+        width = canvas.// Draw Tails (Hydrophobic)
+            ctx.strokeStyle = '#a1ffce';
+            ctx.lineWidth = 2width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        memY = height / 2;
+        phospholipids = [];
+        const spacing = 14;
+        const count =;
+            ctx.beginPath();
+            const tailLen = 15;
+            const dir = isTop ? Math.floor(width / spacing) + 2;
+        for (let i = 0; i < count; 1 : -1;
+            ctx.moveTo(-2, 0); ctx.lineTo(-2, tailLen * i++) {
+            phospholipids.push(new Phospholipid(i * spacing));
+        }
+         dir);
+            ctx.moveTo(2, 0); ctx.lineTo(2, tailLen * dir);resetParticle();
+    }
+
+    function resetParticle() {
+        pPos = { x: width / 
+            ctx.stroke();
+
+            // Draw Head (Hydrophilic)
+            ctx.fillStyle = '#02, y: height * 0.25 };
+        updateParticleDOM();
+    }
+
+    function updateParticleDOM()0f2fe';
+            ctx.beginPath();
+            ctx.arc(0, 0, 5 {
+        particle.style.left = pPos.x + 'px';
+        particle.style.top, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+        } = pPos.y + 'px';
+    }
+
+    function getMembraneHeight(x) {
+        const dx =
+    }
+
+    function init() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+ x - pPos.x;
+        const distToParticle = Math.sqrt(dx*dx + (pPos.        canvas.width = width;
+        canvas.height = height;
+        membraneY = height / 2y - memY)*(pPos.y - memY));
+        
+        let offset = 0;
+        ;
+        
+        pPos.x = width / 2;
+        updateParticle();
+
+        phospholipids =const spread = 80;
+
+        if (mode === 'endo') {
+            // Invagination: [];
+        const spacing = 14;
+        const count = Math.floor(width / spacing) + 2;
+        
+        for (let i = 0; i < count; i++) {
+            phospholip Membrane dips where particle is
+            const strength = Math.max(0, (pPos.y - memY + 50) * 1.5);
+            offset = strength * Math.exp(-(dx * dx) / (2 *ids.push(new Phospholipid(i * spacing, 0));
+            phospholipids.push(new spread * spread));
+        } else {
+            // Phagocytosis: Pseudopodia wrap around
+            const push Phospholipid(i * spacing, 1));
+        }
+    }
+
+    function setMode(m) = Math.max(0, (memY - pPos.y + 60));
+            if (Math.abs(dx) > 30 && Math.abs(dx) < 120) {
+                offset = -push * Math.exp(-(Math.pow(Math.abs(dx)-70, 2)) / (2 * 40 * 40));
+            }
+        }
+        return memY + offset;
+    }
+
+    function animate() {
+        ctx.clearRect(0, 0, width, height);
+        time += {
+        mode = m;
+        document.getElementById('btn-endo').classList.toggle('active', m === 'endo');
+        document.getElementById('btn-phago').classList.toggle('active', m === ' 0.05;
+
+        // Draw individual molecules
+        for (let i = 0; i < phospholipids.length; iphago');
+        particle.innerText = m === 'endo' ? "SOLUTE" : "BACTERIA";
+        pPos.y = 150;
+        updateParticle();
+    }
+
+    //++) {
+            const p = phospholipids[i];
+            const x = p.xOffset;
+            
+ Interaction logic
+    particle.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        particle.setPointerCapture(e.pointerId);
+    });
+
+    window.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        pPos.x = e.clientX;
+        pPos.y = e.clientY;
+        updateParticle();
+    });
+
+    window.addEventListener('            // Calculate slope for orientation
+            const y1 = getMembraneHeight(x - 1);
+            const y2pointerup', () => isDragging = false);
+
+    function updateParticle() {
+        particle.style.left = (pPos.x - 25) + 'px';
+        particle.style.top = (pPos = getMembraneHeight(x + 1);
+            const angle = Math.atan2(y2 - y1, 2);
+            const y = getMembraneHeight(x);
+
+            p.draw(x, y.y - 25) + 'px';
+    }
+
+    function animate() {
+        time +=, angle);
+        }
+
+        // Logic to "capture" particle
+        const dist = pPos.y - memY;
+        if (mode === 'endo' && dist > 100) resetParticle();
+        if ( 0.05;
+        ctx.clearRect(0, 0, width, height);
+
+        // Draw Cytoplasmmode === 'phago' && dist > 50) resetParticle();
+
+        requestAnimationFrame(animate);
+    }
+
+    // Interaction
+    function handleMove(e) {
+        if (!isDragging) return;
+        const clientX bg
+        ctx.fillStyle = '#1e272e';
+        ctx.fillRect(0, membraneY, = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e width, height/2);
+        
+        // Draw Text Labels
+        ctx.fillStyle = 'rgba(255.touches ? e.touches[0].clientY : e.clientY;
+        pPos.x = clientX,255,255,0.2)';
+        ctx.font = 'bold 12;
+        pPos.y = clientY;
+        updateParticleDOM();
+    }
+
+    particle.addEventListener('pointerdown', () => isDragging = true);
+    window.addEventListener('pointermove', handleMove);px Arial';
+        ctx.fillText("EXTRACELLULAR FLUID", 20, membraneY - 1
+    window.addEventListener('pointerup', () => isDragging = false);
+    window.addEventListener('resize', init);
+
+    init00);
+        ctx.fillText("CYTOPLASM (CYTOSOL)", 20, membraneY + 100);
+
+        // Update and draw phospholipids
+        phospholipids.forEach(p => {
+            p.update(pPos.x, pPos.y);
+            p.draw();
+        });
+
+        requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', init);
+    init();
+    animate();
+    animate();
+</script>
+</body>
+</html>
